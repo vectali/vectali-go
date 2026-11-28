@@ -1,0 +1,22 @@
+name: Receive published API tooling
+on:
+  repository_dispatch:
+    types: [tooling.published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Verified api-tooling release tag
+        required: true
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: generated-release
+  cancel-in-progress: false
+jobs:
+  receive:
+    uses: vectali/api-tooling/.github/workflows/consume.yml@c427068888230c46ac1cc4df2bbe8e16c4b69196
+    with:
+      tag: ${{ inputs.tag || github.event.client_payload.tag }}
+      target: go
+      pipeline_revision: c427068888230c46ac1cc4df2bbe8e16c4b69196
