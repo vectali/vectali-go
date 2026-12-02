@@ -23,8 +23,9 @@ type BillingSummary struct {
 	Mode string `json:"mode"`
 	AvailablePlans []string `json:"availablePlans,omitempty"`
 	FreeExports BillingSummaryFreeExports `json:"freeExports"`
+	FreeApiConversions BillingSummaryFreeExports `json:"freeApiConversions"`
 	WebCredits BillingSummaryWebCredits `json:"webCredits"`
-	ApiCredits BillingSummaryWebCredits `json:"apiCredits"`
+	ApiCredits BillingSummaryApiCredits `json:"apiCredits"`
 	WebPro BillingSummaryWebPro `json:"webPro"`
 	ApiStarter BillingSummaryApiStarter `json:"apiStarter"`
 	CustomerPortalAvailable bool `json:"customerPortalAvailable"`
@@ -37,10 +38,11 @@ type _BillingSummary BillingSummary
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewBillingSummary(mode string, freeExports BillingSummaryFreeExports, webCredits BillingSummaryWebCredits, apiCredits BillingSummaryWebCredits, webPro BillingSummaryWebPro, apiStarter BillingSummaryApiStarter, customerPortalAvailable bool) *BillingSummary {
+func NewBillingSummary(mode string, freeExports BillingSummaryFreeExports, freeApiConversions BillingSummaryFreeExports, webCredits BillingSummaryWebCredits, apiCredits BillingSummaryApiCredits, webPro BillingSummaryWebPro, apiStarter BillingSummaryApiStarter, customerPortalAvailable bool) *BillingSummary {
 	this := BillingSummary{}
 	this.Mode = mode
 	this.FreeExports = freeExports
+	this.FreeApiConversions = freeApiConversions
 	this.WebCredits = webCredits
 	this.ApiCredits = apiCredits
 	this.WebPro = webPro
@@ -137,6 +139,30 @@ func (o *BillingSummary) SetFreeExports(v BillingSummaryFreeExports) {
 	o.FreeExports = v
 }
 
+// GetFreeApiConversions returns the FreeApiConversions field value
+func (o *BillingSummary) GetFreeApiConversions() BillingSummaryFreeExports {
+	if o == nil {
+		var ret BillingSummaryFreeExports
+		return ret
+	}
+
+	return o.FreeApiConversions
+}
+
+// GetFreeApiConversionsOk returns a tuple with the FreeApiConversions field value
+// and a boolean to check if the value has been set.
+func (o *BillingSummary) GetFreeApiConversionsOk() (*BillingSummaryFreeExports, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.FreeApiConversions, true
+}
+
+// SetFreeApiConversions sets field value
+func (o *BillingSummary) SetFreeApiConversions(v BillingSummaryFreeExports) {
+	o.FreeApiConversions = v
+}
+
 // GetWebCredits returns the WebCredits field value
 func (o *BillingSummary) GetWebCredits() BillingSummaryWebCredits {
 	if o == nil {
@@ -162,9 +188,9 @@ func (o *BillingSummary) SetWebCredits(v BillingSummaryWebCredits) {
 }
 
 // GetApiCredits returns the ApiCredits field value
-func (o *BillingSummary) GetApiCredits() BillingSummaryWebCredits {
+func (o *BillingSummary) GetApiCredits() BillingSummaryApiCredits {
 	if o == nil {
-		var ret BillingSummaryWebCredits
+		var ret BillingSummaryApiCredits
 		return ret
 	}
 
@@ -173,7 +199,7 @@ func (o *BillingSummary) GetApiCredits() BillingSummaryWebCredits {
 
 // GetApiCreditsOk returns a tuple with the ApiCredits field value
 // and a boolean to check if the value has been set.
-func (o *BillingSummary) GetApiCreditsOk() (*BillingSummaryWebCredits, bool) {
+func (o *BillingSummary) GetApiCreditsOk() (*BillingSummaryApiCredits, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -181,7 +207,7 @@ func (o *BillingSummary) GetApiCreditsOk() (*BillingSummaryWebCredits, bool) {
 }
 
 // SetApiCredits sets field value
-func (o *BillingSummary) SetApiCredits(v BillingSummaryWebCredits) {
+func (o *BillingSummary) SetApiCredits(v BillingSummaryApiCredits) {
 	o.ApiCredits = v
 }
 
@@ -272,6 +298,7 @@ func (o BillingSummary) ToMap() (map[string]interface{}, error) {
 		toSerialize["availablePlans"] = o.AvailablePlans
 	}
 	toSerialize["freeExports"] = o.FreeExports
+	toSerialize["freeApiConversions"] = o.FreeApiConversions
 	toSerialize["webCredits"] = o.WebCredits
 	toSerialize["apiCredits"] = o.ApiCredits
 	toSerialize["webPro"] = o.WebPro
@@ -292,6 +319,7 @@ func (o *BillingSummary) UnmarshalJSON(data []byte) (err error) {
 	requiredProperties := []string{
 		"mode",
 		"freeExports",
+		"freeApiConversions",
 		"webCredits",
 		"apiCredits",
 		"webPro",
@@ -329,6 +357,7 @@ func (o *BillingSummary) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "mode")
 		delete(additionalProperties, "availablePlans")
 		delete(additionalProperties, "freeExports")
+		delete(additionalProperties, "freeApiConversions")
 		delete(additionalProperties, "webCredits")
 		delete(additionalProperties, "apiCredits")
 		delete(additionalProperties, "webPro")

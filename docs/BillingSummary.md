@@ -7,8 +7,9 @@ Name | Type | Description | Notes
 **Mode** | **string** |  | 
 **AvailablePlans** | Pointer to **[]string** |  | [optional] 
 **FreeExports** | [**BillingSummaryFreeExports**](BillingSummaryFreeExports.md) |  | 
+**FreeApiConversions** | [**BillingSummaryFreeExports**](BillingSummaryFreeExports.md) |  | 
 **WebCredits** | [**BillingSummaryWebCredits**](BillingSummaryWebCredits.md) |  | 
-**ApiCredits** | [**BillingSummaryWebCredits**](BillingSummaryWebCredits.md) |  | 
+**ApiCredits** | [**BillingSummaryApiCredits**](BillingSummaryApiCredits.md) |  | 
 **WebPro** | [**BillingSummaryWebPro**](BillingSummaryWebPro.md) |  | 
 **ApiStarter** | [**BillingSummaryApiStarter**](BillingSummaryApiStarter.md) |  | 
 **CustomerPortalAvailable** | **bool** |  | 
@@ -17,7 +18,7 @@ Name | Type | Description | Notes
 
 ### NewBillingSummary
 
-`func NewBillingSummary(mode string, freeExports BillingSummaryFreeExports, webCredits BillingSummaryWebCredits, apiCredits BillingSummaryWebCredits, webPro BillingSummaryWebPro, apiStarter BillingSummaryApiStarter, customerPortalAvailable bool, ) *BillingSummary`
+`func NewBillingSummary(mode string, freeExports BillingSummaryFreeExports, freeApiConversions BillingSummaryFreeExports, webCredits BillingSummaryWebCredits, apiCredits BillingSummaryApiCredits, webPro BillingSummaryWebPro, apiStarter BillingSummaryApiStarter, customerPortalAvailable bool, ) *BillingSummary`
 
 NewBillingSummary instantiates a new BillingSummary object
 This constructor will assign default values to properties that have it defined,
@@ -97,6 +98,26 @@ and a boolean to check if the value has been set.
 SetFreeExports sets FreeExports field to given value.
 
 
+### GetFreeApiConversions
+
+`func (o *BillingSummary) GetFreeApiConversions() BillingSummaryFreeExports`
+
+GetFreeApiConversions returns the FreeApiConversions field if non-nil, zero value otherwise.
+
+### GetFreeApiConversionsOk
+
+`func (o *BillingSummary) GetFreeApiConversionsOk() (*BillingSummaryFreeExports, bool)`
+
+GetFreeApiConversionsOk returns a tuple with the FreeApiConversions field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFreeApiConversions
+
+`func (o *BillingSummary) SetFreeApiConversions(v BillingSummaryFreeExports)`
+
+SetFreeApiConversions sets FreeApiConversions field to given value.
+
+
 ### GetWebCredits
 
 `func (o *BillingSummary) GetWebCredits() BillingSummaryWebCredits`
@@ -119,20 +140,20 @@ SetWebCredits sets WebCredits field to given value.
 
 ### GetApiCredits
 
-`func (o *BillingSummary) GetApiCredits() BillingSummaryWebCredits`
+`func (o *BillingSummary) GetApiCredits() BillingSummaryApiCredits`
 
 GetApiCredits returns the ApiCredits field if non-nil, zero value otherwise.
 
 ### GetApiCreditsOk
 
-`func (o *BillingSummary) GetApiCreditsOk() (*BillingSummaryWebCredits, bool)`
+`func (o *BillingSummary) GetApiCreditsOk() (*BillingSummaryApiCredits, bool)`
 
 GetApiCreditsOk returns a tuple with the ApiCredits field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetApiCredits
 
-`func (o *BillingSummary) SetApiCredits(v BillingSummaryWebCredits)`
+`func (o *BillingSummary) SetApiCredits(v BillingSummaryApiCredits)`
 
 SetApiCredits sets ApiCredits field to given value.
 
