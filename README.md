@@ -8,14 +8,14 @@
 
 # Vectali Go SDK
 
-Official Go client for converting raster artwork to clean SVG, PDF, EPS, and DXF vectors. Requires Go 1.23+.
+Official Go client for converting raster artwork to clean SVG, PDF, EPS, and DXF vectors. Requires Go 1.23+ and uses only the standard library.
 
-[Documentation](https://vectali.com/docs/) · [Code Examples](https://vectali.com/docs/code-examples/) · [API Keys](https://app.vectali.com/api) · [Pricing](https://vectali.com/pricing/#api) · [API Reference](./REFERENCE.md)
+[Documentation](https://vectali.com/docs/) · [Code Examples](https://vectali.com/docs/code-examples/) · [API Keys](https://app.vectali.com/api) · [Pricing](https://vectali.com/pricing/#api)
 
 ## Install
 
 ```bash
-go get github.com/vectali/vectali-go@v0.3.1
+go get github.com/vectali/vectali-go@v0.4.0
 ```
 
 > Every Vectali account includes **3 free hosted API trial conversions** so you can test end-to-end before choosing a plan.
@@ -27,25 +27,36 @@ package main
 
 import (
 	"context"
+	"log"
 	"os"
 
-	vectali "github.com/vectali/vectali-go"
+	"github.com/vectali/vectali-go"
 )
 
-func convertLogo(ctx context.Context) ([]byte, error) {
+func main() {
+	ctx := context.Background()
 	client := vectali.NewClient(os.Getenv("VECTALI_API_KEY"))
 	result, err := client.Convert(ctx, "logo.png")
 	if err != nil {
-		return nil, err
+		log.Fatal(err)
 	}
-	return client.Download(ctx, result.ConversionId, "pdf")
+	if err := os.WriteFile("logo.svg", []byte(result.Svg), 0644); err != nil {
+		log.Fatal(err)
+	}
+	pdf, err := client.Download(ctx, result.ConversionID, "pdf")
+	if err != nil {
+		log.Fatal(err)
+	}
+	if err := os.WriteFile("logo.pdf", pdf, 0644); err != nil {
+		log.Fatal(err)
+	}
 }
 ```
 
 ## Key Methods
 
 - `client.Convert(ctx, input, opts...)` accepts a file path, `[]byte`, or `io.Reader` (with optional `ConvertOptions{Filename, IdempotencyKey}`). Readers remain open.
-- `client.Download(ctx, conversionID, format)` returns raw `[]byte` in memory (`"svg"`, `"pdf"`, `"eps"`, `"dxf"`). Temporary files are never leaked to callers.
+- `client.Download(ctx, conversionID, format)` returns raw `[]byte` in memory (`"svg"`, `"pdf"`, `"eps"`, `"dxf"`). Uploads stream from the supplied reader.
 - `client.GetAllowance(ctx)` and `client.Health(ctx)` inspect account credits and public API health.
 - Configure `vectali.WithBaseURL(...)` and `vectali.WithTimeout(...)` on `NewClient`. Failures return `ResponseError` with the HTTP response preserved.
 
@@ -66,4 +77,4 @@ func convertLogo(ctx context.Context) ([]byte, error) {
 
 ---
 
-Apache-2.0 · Source & tests in [vectali/api-tooling](https://github.com/vectali/api-tooling) (`v0.3.1`).
+Apache-2.0 · Source & tests in [vectali/api-tooling](https://github.com/vectali/api-tooling) (`v0.4.0`).
