@@ -15,7 +15,7 @@ Official Go client for converting raster artwork to clean SVG, PDF, EPS, and DXF
 ## Install
 
 ```bash
-go get github.com/vectali/vectali-go@v0.4.0
+go get github.com/vectali/vectali-go@v0.4.1
 ```
 
 > Every Vectali account includes **3 free hosted API trial conversions** so you can test end-to-end before choosing a plan.
@@ -77,4 +77,4 @@ func main() {
 
 ---
 
-Apache-2.0 · Source & tests in [vectali/api-tooling](https://github.com/vectali/api-tooling) (`v0.4.0`).
+Apache-2.0 · Source & tests in [vectali/api-tooling](https://github.com/vectali/api-tooling) (`v0.4.1`).
