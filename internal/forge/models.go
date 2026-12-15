@@ -99,20 +99,31 @@ type BillingSummaryWebCredits struct {
 }
 
 type BillingSummaryWebPro struct {
-	Active            bool             `json:"active"`
-	CancelAtPeriodEnd bool             `json:"cancelAtPeriodEnd"`
-	CurrentPeriodEnd  Nullable[string] `json:"currentPeriodEnd"`
-	Status            Nullable[string] `json:"status"`
+	Active            bool                                `json:"active"`
+	APIConversions    *BillingSummaryWebProAPIConversions `json:"apiConversions,omitempty"`
+	CancelAtPeriodEnd bool                                `json:"cancelAtPeriodEnd"`
+	CurrentPeriodEnd  Nullable[string]                    `json:"currentPeriodEnd"`
+	Status            Nullable[string]                    `json:"status"`
+}
+
+type BillingSummaryWebProAPIConversions struct {
+	Limit     int64 `json:"limit"`
+	Remaining int64 `json:"remaining"`
+	Used      int64 `json:"used"`
 }
 
 type Conversion struct {
 	AllowanceUsedThisCall *ConversionAllowanceUsedThisCall `json:"allowance_used_this_call,omitempty"`
+	BackgroundPath        *ConversionBackgroundPath        `json:"background_path,omitempty"`
+	CheckerboardDetected  *bool                            `json:"checkerboard_detected,omitempty"`
 	ConversionID          string                           `json:"conversion_id"`
+	EnhancePath           *ConversionEnhancePath           `json:"enhance_path,omitempty"`
 	Format                ConversionFormat                 `json:"format"`
 	OptimizedBytes        int64                            `json:"optimized_bytes"`
 	Paths                 int64                            `json:"paths"`
 	ProcessingMs          int64                            `json:"processing_ms"`
 	ReusedResult          *bool                            `json:"reused_result,omitempty"`
+	Stored                *ConversionStored                `json:"stored,omitempty"`
 	Svg                   string                           `json:"svg"`
 }
 
@@ -123,10 +134,80 @@ const (
 	ConversionAllowanceUsedThisCallValue1 ConversionAllowanceUsedThisCall = 1
 )
 
+type ConversionBackgroundPath string
+
+const (
+	ConversionBackgroundPathAlreadyTransparent        ConversionBackgroundPath = "already_transparent"
+	ConversionBackgroundPathDeterministicCheckerboard ConversionBackgroundPath = "deterministic_checkerboard"
+	ConversionBackgroundPathDeterministicSolid        ConversionBackgroundPath = "deterministic_solid"
+	ConversionBackgroundPathNeedsNeural               ConversionBackgroundPath = "needs_neural"
+	ConversionBackgroundPathNeuralForeground          ConversionBackgroundPath = "neural_foreground"
+	ConversionBackgroundPathPreserved                 ConversionBackgroundPath = "preserved"
+)
+
+type ConversionEnhancePath string
+
+const (
+	ConversionEnhancePathClean2x ConversionEnhancePath = "clean2x"
+	ConversionEnhancePathOff     ConversionEnhancePath = "off"
+)
+
 type ConversionFormat string
 
 const (
 	ConversionFormatSvg ConversionFormat = "svg"
+)
+
+type ConversionStored bool
+
+const (
+	ConversionStoredFalse ConversionStored = false
+)
+
+type ConvertImageBodyEnhance string
+
+const (
+	ConvertImageBodyEnhanceAuto    ConvertImageBodyEnhance = "auto"
+	ConvertImageBodyEnhanceClean2x ConvertImageBodyEnhance = "clean2x"
+	ConvertImageBodyEnhanceOff     ConvertImageBodyEnhance = "off"
+)
+
+type ConvertImageBodyGeometricSnap string
+
+const (
+	ConvertImageBodyGeometricSnapCad      ConvertImageBodyGeometricSnap = "cad"
+	ConvertImageBodyGeometricSnapOff      ConvertImageBodyGeometricSnap = "off"
+	ConvertImageBodyGeometricSnapStandard ConvertImageBodyGeometricSnap = "standard"
+)
+
+type ConvertImageBodyGeometrySnap string
+
+const (
+	ConvertImageBodyGeometrySnapCad      ConvertImageBodyGeometrySnap = "cad"
+	ConvertImageBodyGeometrySnapOff      ConvertImageBodyGeometrySnap = "off"
+	ConvertImageBodyGeometrySnapStandard ConvertImageBodyGeometrySnap = "standard"
+)
+
+type ConvertImageBodyRemoveBackground string
+
+const (
+	ConvertImageBodyRemoveBackgroundAuto     ConvertImageBodyRemoveBackground = "auto"
+	ConvertImageBodyRemoveBackgroundGraphic  ConvertImageBodyRemoveBackground = "graphic"
+	ConvertImageBodyRemoveBackgroundPreserve ConvertImageBodyRemoveBackground = "preserve"
+)
+
+type ConvertImageBodyRemoveCheckerboard string
+
+const (
+	ConvertImageBodyRemoveCheckerboardFalse ConvertImageBodyRemoveCheckerboard = "false"
+	ConvertImageBodyRemoveCheckerboardTrue  ConvertImageBodyRemoveCheckerboard = "true"
+)
+
+type ConvertImageBodyStore string
+
+const (
+	ConvertImageBodyStoreFalse ConvertImageBodyStore = "false"
+	ConvertImageBodyStoreTrue  ConvertImageBodyStore = "true"
 )
 
 type Error struct {

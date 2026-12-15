@@ -12,12 +12,54 @@ import (
 
 // ConvertImageBody contains the multipart fields of this operation.
 type ConvertImageBody struct {
-	Image File
+	Enhance            *ConvertImageBodyEnhance
+	GeometricSnap      *ConvertImageBodyGeometricSnap
+	GeometrySnap       *ConvertImageBodyGeometrySnap
+	Image              File
+	Palette            *string
+	RemoveBackground   *ConvertImageBodyRemoveBackground
+	RemoveCheckerboard *ConvertImageBodyRemoveCheckerboard
+	Store              *ConvertImageBodyStore
 }
 
 func (v ConvertImageBody) writeMultipart(form *multipart.Writer) error {
+	if v.Enhance != nil {
+		if err := valuePart(form, "enhance", "text/plain", *v.Enhance); err != nil {
+			return err
+		}
+	}
+	if v.GeometricSnap != nil {
+		if err := valuePart(form, "geometric_snap", "text/plain", *v.GeometricSnap); err != nil {
+			return err
+		}
+	}
+	if v.GeometrySnap != nil {
+		if err := valuePart(form, "geometry_snap", "text/plain", *v.GeometrySnap); err != nil {
+			return err
+		}
+	}
 	if err := filePart(form, "image", "application/octet-stream", v.Image); err != nil {
 		return err
+	}
+	if v.Palette != nil {
+		if err := valuePart(form, "palette", "text/plain", *v.Palette); err != nil {
+			return err
+		}
+	}
+	if v.RemoveBackground != nil {
+		if err := valuePart(form, "remove_background", "text/plain", *v.RemoveBackground); err != nil {
+			return err
+		}
+	}
+	if v.RemoveCheckerboard != nil {
+		if err := valuePart(form, "remove_checkerboard", "text/plain", *v.RemoveCheckerboard); err != nil {
+			return err
+		}
+	}
+	if v.Store != nil {
+		if err := valuePart(form, "store", "text/plain", *v.Store); err != nil {
+			return err
+		}
 	}
 	return nil
 }
